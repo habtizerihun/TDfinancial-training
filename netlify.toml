@@ -1,0 +1,85 @@
+# =============================================
+# NETLIFY CONFIGURATION
+# Tadesse Woldetsadik — Financial Trainer
+# https://tadesse-woldetsadik.netlify.app
+# =============================================
+
+[build]
+  publish = "."
+
+# ---- HTTPS REDIRECT ----
+# Force https:// on every request
+[[redirects]]
+  from   = "http://tadesse-woldetsadik.netlify.app/*"
+  to     = "https://tadesse-woldetsadik.netlify.app/:splat"
+  status = 301
+  force  = true
+
+# ---- CLEAN URLS ----
+# Allow visiting /workshops instead of /pages/workshops.html
+[[redirects]]
+  from   = "/workshops"
+  to     = "/pages/workshops.html"
+  status = 200
+
+[[redirects]]
+  from   = "/resources"
+  to     = "/pages/resources.html"
+  status = 200
+
+[[redirects]]
+  from   = "/finance101"
+  to     = "/pages/finance101.html"
+  status = 200
+
+[[redirects]]
+  from   = "/about"
+  to     = "/pages/about.html"
+  status = 200
+
+[[redirects]]
+  from   = "/contact"
+  to     = "/pages/contact.html"
+  status = 200
+
+# ---- BLOCK TEMPLATES FROM PUBLIC ----
+# Templates are for admin use only — redirect to homepage
+[[redirects]]
+  from   = "/templates/*"
+  to     = "/index.html"
+  status = 302
+  force  = true
+
+# ---- 404 FALLBACK ----
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 404
+
+# ---- SECURITY HEADERS ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "geolocation=(), microphone=(), camera=()"
+
+# ---- CACHE STATIC ASSETS ----
+[[headers]]
+  for = "/styles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ---- PDF DOWNLOADS ----
+[[headers]]
+  for = "/resources/*.pdf"
+  [headers.values]
+    Content-Type        = "application/pdf"
+    Content-Disposition = "attachment"
+    Cache-Control       = "public, max-age=86400"
